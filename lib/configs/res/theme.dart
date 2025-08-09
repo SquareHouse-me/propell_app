@@ -7,7 +7,7 @@ class AppThemes {
     brightness: Brightness.light,
     primaryColor: AppColor.klightWhite,
     scaffoldBackgroundColor: AppColor.klightWhite,
-    dialogTheme: DialogTheme(
+    dialogTheme:   DialogThemeData(
       backgroundColor: AppColor.klightWhite, // ✅ Correct way
     ),
     appBarTheme: const AppBarTheme(
@@ -31,7 +31,7 @@ class AppThemes {
     brightness: Brightness.dark,
     primaryColor: AppColor.kPrimary,
 
-    dialogTheme: DialogTheme(
+    dialogTheme: DialogThemeData(
       backgroundColor: AppColor.kPrimary, // ✅ Correct way
     ),
     scaffoldBackgroundColor: AppColor.kPrimary,

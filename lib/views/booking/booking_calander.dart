@@ -39,9 +39,11 @@ class _BookingCalanderState extends State<BookingCalander> {
     print("${homeC.consultationId} consultationId");
 
     print(" date   ${homeC.selectedDate.value}");
+    var date =DateTime.now().add(Duration(days: 1));
+homeC.selectedDate.value=date;
     String formattedDate = DateFormat(
       'yyyy-MM-dd',
-    ).format(homeC.selectedDate.value.add(Duration(days: 1)));
+    ).format(homeC.selectedDate.value);
 
     homeC.consultCheck.value.status.toString() == 'inactive'
         ? null
