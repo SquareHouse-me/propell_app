@@ -123,19 +123,27 @@ class _HomeViewState extends State<HomeView> {
                                       ), // Options that are getting passed to the ListView.builder() function
                                       children:
                                           homeC.categoryList.value.map((item) {
+                                            // Split the name into a first word
+                                            // (label) and the rest (subtitle).
+                                            // Never index blindly: a name with
+                                            // no space used to throw and blank
+                                            // out the whole page.
+                                            final words = item.name
+                                                .trim()
+                                                .split(RegExp(r'\s+'));
+                                            final label =
+                                                words.isEmpty ? '' : words.first;
+                                            final subTitle =
+                                                words.length > 1
+                                                    ? words.sublist(1).join(' ')
+                                                    : '';
                                             return buildOptionCard(
                                               id: item.id,
                                               context,
                                               icon:
                                                   item.image, // Use the appropriate field for the icon
-                                              label:
-                                                  item.name.split(
-                                                    ' ',
-                                                  )[0], // Use the appropriate field for the label
-                                              subTitle:
-                                                  item.name.split(
-                                                    ' ',
-                                                  )[1], // Use the appropriate field for the subtitle
+                                              label: label,
+                                              subTitle: subTitle,
                                             );
                                           }).toList(), // The list of widgets in the list
                                     ),

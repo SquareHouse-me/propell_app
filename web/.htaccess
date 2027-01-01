@@ -1,0 +1,42 @@
+# Apache config for the Flutter web build on Hostinger.
+#
+# Two things this file fixes, both of which have already broken the live site:
+#
+# 1. CDN / browser caching. Flutter web does not put a content hash in
+#    main.dart.js, so Hostinger's default `Cache-Control: public,
+#    max-age=604800` pinned a 7-day-old main.dart.js at the CDN edge while a
+#    new one sat on the origin. New index.html + old main.dart.js = a broken
+#    app. The entry files are now revalidated on every request; the hashed
+#    fonts/images below are still cached normally.
+#    This mirrors what firebase.json already does for the Firebase copy.
+#
+# 2. Deep links. main.dart uses PathUrlStrategy, so routes are real paths
+#    (/HomeView, /SummaryStepper, /ThankyouDialogPage/12). Without the rewrite
+#    below Apache 404s on a refresh or on a payment gateway redirecting back
+#    to one of those URLs.
+
+<IfModule mod_headers.c>
+  # Entry points: always revalidate, never serve stale from a CDN edge.
+  <FilesMatch "^(index\.html|main\.dart\.js|flutter\.js|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Asset manifests change with every build too.
+  <FilesMatch "(AssetManifest.*|FontManifest\.json|NOTICES)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never rewrite requests for files that actually exist on disk.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else is a Flutter route: let the app resolve it.
+  RewriteRule ^ index.html [L]
+</IfModule>

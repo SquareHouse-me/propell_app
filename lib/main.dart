@@ -92,9 +92,12 @@ class MyApp extends StatelessWidget {
                 breakpoints: [
                   const Breakpoint(start: 0, end: 800, name: MOBILE),
                   const Breakpoint(start: 800, end: 1000, name: TABLET),
-                  const Breakpoint(start: 1000, end: 1921, name: DESKTOP),
+                  const Breakpoint(start: 1000, end: 1920, name: DESKTOP),
+                  // Was `start: 2460`, which left 1921-2459 matching no
+                  // breakpoint at all (responsive_framework then falls back to
+                  // an unnamed Breakpoint(0, 0)).
                   const Breakpoint(
-                    start: 2460,
+                    start: 1921,
                     end: double.infinity,
                     name: '4K',
                   ),
